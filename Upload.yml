@@ -1,0 +1,32 @@
+name: Auto Upload Drive to YouTube
+
+on:
+  schedule:
+    # यह रोज़ाना सुबह 5:30 AM IST (00:00 UTC) पर चलेगा
+    - cron: '0 0 * * *'
+  workflow_dispatch: # इससे आप जब चाहें मैनुअली भी चला सकते हैं
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install google-api-python-client google-auth-oauthlib google-auth-httplib2
+
+      - name: Run Upload Script
+        env:
+          CLIENT_SECRETS_JSON: ${{ secrets.CLIENT_SECRETS_JSON }}
+        run: |
+          python 1.py
+          
